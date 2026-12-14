@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trama · Explorador CSV</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <div class="ancho barra">
+      <div class="marca">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="m5 27 12-20m-8 27L25 7m-7 27L34 7m-7 27 8-13" stroke-linecap="round" stroke-width="5"/>
+        </svg>Trama
+      </div>
+      <span class="lema">Explorador CSV</span>
+      <button id="muestra">Usar ejemplo</button>
+      <input type="file" id="archivo" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
+      <button id="abrir" class="principal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>
+        Abrir CSV
+      </button>
+    </div>
+  </header>
+  <main class="ancho">
+    <div class="cabecera">
+      <div>
+        <div class="etiqueta" id="origen">Datos de ejemplo</div>
+        <h1 id="titulo"></h1>
+      </div>
+      <div class="config">
+        <label>Separador
+          <select id="separador">
+            <option value="auto">Automático</option>
+            <option value=",">Coma</option>
+            <option value=";">Punto y coma</option>
+            <option value="tab">Tabulador</option>
+          </select>
+        </label>
+        <label>Decimales
+          <select id="decimal">
+            <option value=".">Punto · 1.50</option>
+            <option value=",">Coma · 1,50</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="tarjetas" aria-live="polite">
+      <section class="tarjeta total"><h2 id="medida">Suma</h2><strong id="suma"></strong><small id="detalle"></small></section>
+      <section class="tarjeta"><h2>Registros visibles</h2><strong id="registros"></strong><small id="totalFilas"></small></section>
+      <section class="tarjeta"><h2 id="rotulo">Categorías</h2><strong id="categorias"></strong><small id="por"></small></section>
+    </div>
+    <div class="filtros">
+      <label>Agrupar por<select id="grupo"></select></label>
+      <label>Medida<select id="metrica"></select></label>
+      <label class="busqueda">Filtrar registros<input type="search" id="buscar" placeholder="Buscar en todas las columnas" maxlength="150"></label>
+    </div>
+    <div class="paneles">
+      <section class="panel">
+        <div class="fila">
+          <h2>Distribución</h2>
+          <span id="alcance"></span>
+        </div>
+        <ol id="grafico"></ol>
+        <p id="sinDatos" hidden></p>
+      </section>
+      <section class="panel tabla">
+        <div class="fila">
+          <h2>Vista de datos</h2>
+          <span id="paginacion" aria-live="polite"></span>
+          <button id="anterior" aria-label="Página anterior">‹</button>
+          <button id="siguiente" aria-label="Página siguiente">›</button>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Registros con desplazamiento horizontal">
+          <table aria-label="Registros filtrados">
+            <thead><tr id="columnas"></tr></thead>
+            <tbody id="cuerpo"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <footer>Los archivos se procesan en este navegador. Admite texto UTF-8 de hasta 5 MiB y 20 000 registros.</footer>
+  </main>
+</body>
+</html>
